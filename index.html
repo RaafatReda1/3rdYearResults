@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نتائج الفرقة الثالثة 2025/2026</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f1a;
+        --surface: #111827;
+        --surface2: #1a2235;
+        --border: #1f2d45;
+        --accent: #3b82f6;
+        --accent2: #06b6d4;
+        --pass: #10b981;
+        --fail: #ef4444;
+        --pending: #f59e0b;
+        --text: #e2e8f0;
+        --text2: #94a3b8;
+        --text3: #475569;
+        --mono: "JetBrains Mono", monospace;
+        --sans: "IBM Plex Sans Arabic", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        direction: rtl;
+      }
+
+      /* ── Header ── */
+      .header {
+        background: linear-gradient(
+          135deg,
+          #0b0f1a 0%,
+          #111827 50%,
+          #0f172a 100%
+        );
+        border-bottom: 1px solid var(--border);
+        padding: 28px 32px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(12px);
+      }
+      .header-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .header-title h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .header-title h1 span {
+        color: var(--accent);
+      }
+      .header-title p {
+        font-size: 0.8rem;
+        color: var(--text2);
+        margin-top: 4px;
+      }
+
+      /* Stats pills */
+      .stats-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .stat-pill {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 0.78rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        min-width: 80px;
+      }
+      .stat-pill .val {
+        font-family: var(--mono);
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+      .stat-pill .lbl {
+        color: var(--text2);
+        font-size: 0.7rem;
+      }
+      .stat-pill.blue .val {
+        color: var(--accent);
+      }
+      .stat-pill.green .val {
+        color: var(--pass);
+      }
+      .stat-pill.red .val {
+        color: var(--fail);
+      }
+      .stat-pill.yellow .val {
+        color: var(--pending);
+      }
+
+      /* ── Controls ── */
+      .controls {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 32px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .search-wrap {
+        position: relative;
+        flex: 1;
+        min-width: 220px;
+        max-width: 400px;
+      }
+      .search-wrap svg {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text3);
+        pointer-events: none;
+        width: 16px;
+        height: 16px;
+      }
+      .search-wrap input {
+        width: 100%;
+        padding: 9px 38px 9px 12px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .search-wrap input:focus {
+        border-color: var(--accent);
+      }
+      .search-wrap input::placeholder {
+        color: var(--text3);
+      }
+
+      select,
+      .btn {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-family: var(--sans);
+        font-size: 0.85rem;
+        outline: none;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      select:focus,
+      .btn:hover {
+        border-color: var(--accent);
+      }
+      .btn {
+        padding: 9px 16px;
+        user-select: none;
+      }
+      .btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .filter-group {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .filter-label {
+        font-size: 0.78rem;
+        color: var(--text2);
+        white-space: nowrap;
+      }
+
+      .results-count {
+        font-size: 0.78rem;
+        color: var(--text2);
+        font-family: var(--mono);
+        margin-right: auto;
+        white-space: nowrap;
+      }
+      .results-count span {
+        color: var(--accent);
+      }
+
+      /* ── Table ── */
+      .table-wrap {
+        overflow-x: auto;
+        padding: 0 32px 32px;
+        margin-top: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 4px;
+        min-width: 900px;
+        font-size: 0.85rem;
+      }
+      thead th {
+        background: var(--surface);
+        padding: 10px 14px;
+        text-align: right;
+        font-weight: 600;
+        font-size: 0.78rem;
+        color: var(--text2);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        border-bottom: 2px solid var(--border);
+        user-select: none;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      thead th:hover {
+        color: var(--text);
+      }
+      thead th .sort-icon {
+        display: inline-block;
+        margin-right: 4px;
+        opacity: 0.4;
+        font-size: 0.75rem;
+        transition: opacity 0.2s;
+      }
+      thead th.sorted .sort-icon {
+        opacity: 1;
+        color: var(--accent);
+      }
+      thead th.sorted {
+        color: var(--text);
+      }
+
+      tbody tr {
+        background: var(--surface);
+        border-radius: 8px;
+        transition:
+          background 0.15s,
+          transform 0.1s;
+        cursor: pointer;
+      }
+      tbody tr:hover {
+        background: var(--surface2);
+        transform: translateX(-2px);
+      }
+      tbody tr.expanded {
+        background: var(--surface2);
+      }
+
+      tbody td {
+        padding: 11px 14px;
+        vertical-align: middle;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      tbody td:first-child {
+        border-right: 1px solid var(--border);
+        border-radius: 0 8px 8px 0;
+      }
+      tbody td:last-child {
+        border-left: 1px solid var(--border);
+        border-radius: 8px 0 0 8px;
+      }
+
+      .seq-num {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--text3);
+        min-width: 36px;
+      }
+      .rank-num {
+        font-family: var(--mono);
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--accent2);
+        min-width: 60px;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .rank-local {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--accent2);
+      }
+      .rank-global {
+        font-size: 0.7rem;
+        color: var(--text3);
+      }
+      .student-name {
+        font-weight: 500;
+        color: var(--text);
+        min-width: 160px;
+      }
+      .student-id {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--text2);
+      }
+      .score-cell {
+        font-family: var(--mono);
+        font-size: 0.82rem;
+        text-align: center;
+        min-width: 70px;
+      }
+      .score-cell .sub {
+        font-size: 0.68rem;
+        color: var(--text3);
+        display: block;
+      }
+      .pct {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-align: center;
+        min-width: 60px;
+      }
+
+      /* Status badges */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .badge.pass {
+        background: rgba(16, 185, 129, 0.12);
+        color: var(--pass);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+      }
+      .badge.fail {
+        background: rgba(239, 68, 68, 0.12);
+        color: var(--fail);
+        border: 1px solid rgba(239, 68, 68, 0.25);
+      }
+      .badge.pending {
+        background: rgba(245, 158, 11, 0.12);
+        color: var(--pending);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+      }
+      .badge.compassion {
+        background: rgba(168, 85, 247, 0.12);
+        color: #c084fc;
+        border: 1px solid rgba(168, 85, 247, 0.25);
+      }
+
+      /* Module result dots */
+      .module-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-left: 4px;
+      }
+      .dot-pass {
+        background: var(--pass);
+      }
+      .dot-fail {
+        background: var(--fail);
+      }
+      .dot-compassion {
+        background: #c084fc;
+      }
+
+      /* Expanded detail row */
+      .detail-row td {
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+      }
+      .detail-inner {
+        background: var(--surface2);
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        margin: 0 8px 8px;
+        padding: 16px 20px;
+        animation: slideDown 0.2s ease;
+        overflow: hidden;
+      }
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .detail-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .detail-card .dc-title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--text2);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      .detail-card .dc-score {
+        font-family: var(--mono);
+        font-size: 1.3rem;
+        font-weight: 600;
+        line-height: 1;
+      }
+      .detail-card .dc-of {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--text3);
+      }
+      .detail-card .dc-result {
+        margin-top: 6px;
+      }
+      .detail-card .dc-compassion {
+        font-size: 0.7rem;
+        color: #c084fc;
+        margin-top: 4px;
+      }
+      .detail-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.78rem;
+        color: var(--text2);
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+        margin-top: 4px;
+      }
+      .pending-mods {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .mod-tag {
+        background: rgba(245, 158, 11, 0.15);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        color: var(--pending);
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-size: 0.73rem;
+        font-family: var(--mono);
+      }
+
+      /* Progress bar inside detail */
+      .progress-bar-wrap {
+        background: var(--border);
+        border-radius: 3px;
+        height: 4px;
+        margin-top: 6px;
+        overflow: hidden;
+      }
+      .progress-bar-fill {
+        height: 100%;
+        border-radius: 3px;
+        transition: width 0.4s ease;
+      }
+
+      /* Empty state */
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text3);
+      }
+      .empty-state svg {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 12px;
+        display: block;
+      }
+      .empty-state p {
+        font-size: 0.9rem;
+      }
+
+      /* Loading */
+      .loading {
+        text-align: center;
+        padding: 60px;
+        color: var(--text2);
+        font-size: 0.9rem;
+      }
+
+      /* Pagination */
+      .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 32px 32px;
+        flex-wrap: wrap;
+      }
+      .page-btn {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text2);
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.15s;
+        min-width: 36px;
+        text-align: center;
+      }
+      .page-btn:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .page-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .page-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      /* Score color thresholds */
+      .score-high {
+        color: var(--pass);
+      }
+      .score-mid {
+        color: var(--pending);
+      }
+      .score-low {
+        color: var(--fail);
+      }
+
+      /* Tooltip */
+      [title] {
+        cursor: help;
+      }
+
+      /* Responsive */
+      @media (max-width: 700px) {
+        .header,
+        .controls,
+        .table-wrap {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .pagination {
+          padding: 0 16px 24px;
+        }
+        .header-title h1 {
+          font-size: 1.1rem;
+        }
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="header-top">
+        <div class="header-title">
+          <h1>نتائج <span>الفرقة الثالثة</span></h1>
+          <p id="meta-sub">
+            العام الدراسي 2025/2026 · دور اول · لائحة جديدة 5+2 (2023)
+          </p>
+        </div>
+        <div class="stats-row" id="stats-row">
+          <div class="stat-pill blue">
+            <span class="val" id="stat-total">—</span
+            ><span class="lbl">إجمالي الطلاب</span>
+          </div>
+          <div class="stat-pill green">
+            <span class="val" id="stat-pass">—</span
+            ><span class="lbl">منقول</span>
+          </div>
+          <div class="stat-pill red">
+            <span class="val" id="stat-fail">—</span
+            ><span class="lbl">غير منقول</span>
+          </div>
+          <div class="stat-pill yellow">
+            <span class="val" id="stat-pending">—</span
+            ><span class="lbl">بمادة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <input
+          type="text"
+          id="search"
+          placeholder="ابحث بالاسم أو رقم الجلوس..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">الحالة:</span>
+        <button
+          class="btn active"
+          data-status="all"
+          onclick="setStatusFilter('all')"
+        >
+          الكل
+        </button>
+        <button
+          class="btn"
+          data-status="منقول"
+          onclick="setStatusFilter('منقول')"
+        >
+          منقول
+        </button>
+        <button
+          class="btn"
+          data-status="غير منقول"
+          onclick="setStatusFilter('غير منقول')"
+        >
+          غير منقول
+        </button>
+        <button
+          class="btn"
+          data-status="pending"
+          onclick="setStatusFilter('pending')"
+        >
+          بمادة
+        </button>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">ترتيب:</span>
+        <select id="sort-select" onchange="handleSortSelect()">
+          <option value="seq-asc">رقم الجلوس ↑</option>
+          <option value="seq-desc">رقم الجلوس ↓</option>
+          <option value="pct-desc">النسبة % ↓</option>
+          <option value="pct-asc">النسبة % ↑</option>
+          <option value="total-desc">المجموع ↓</option>
+          <option value="total-asc">المجموع ↑</option>
+          <option value="name-asc">الاسم أ-ي</option>
+          <option value="name-desc">الاسم ي-أ</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">عرض:</span>
+        <select id="per-page" onchange="setPerPage()">
+          <option value="25">25</option>
+          <option value="50" selected>50</option>
+          <option value="100">100</option>
+          <option value="200">200</option>
+        </select>
+      </div>
+
+      <span class="results-count" id="results-count"><span>0</span> نتيجة</span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="results-table">
+        <thead>
+          <tr>
+            <th onclick="sortBy('seq')" id="th-seq">
+              <span class="sort-icon" id="si-seq">↕</span>#
+            </th>
+            <th
+              id="th-rank"
+              title="الترتيب في القائمة الحالية / الترتيب العام من 597"
+              style="cursor: default; color: var(--accent2)"
+            >
+              ترتيب
+              <small style="color: var(--text3); font-size: 0.65rem"
+                >/عام</small
+              >
+            </th>
+            <th onclick="sortBy('name')" id="th-name">
+              <span class="sort-icon" id="si-name">↕</span>الاسم
+            </th>
+            <th onclick="sortBy('id')" id="th-id">
+              <span class="sort-icon" id="si-id">↕</span>رقم الجلوس
+            </th>
+            <th onclick="sortBy('GIT_I')" id="th-GIT_I">
+              <span class="sort-icon" id="si-GIT_I">↕</span>GIT I
+              <small style="color: var(--text3)">/180</small>
+            </th>
+            <th onclick="sortBy('END_II')" id="th-END_II">
+              <span class="sort-icon" id="si-END_II">↕</span>END II
+              <small style="color: var(--text3)">/105</small>
+            </th>
+            <th onclick="sortBy('URS_III')" id="th-URS_III">
+              <span class="sort-icon" id="si-URS_III">↕</span>URS III
+              <small style="color: var(--text3)">/120</small>
+            </th>
+            <th onclick="sortBy('BCS_2')" id="th-BCS_2">
+              <span class="sort-icon" id="si-BCS_2">↕</span>BCS 2
+              <small style="color: var(--text3)">/45</small>
+            </th>
+            <th onclick="sortBy('total')" id="th-total">
+              <span class="sort-icon" id="si-total">↕</span>المجموع
+            </th>
+            <th onclick="sortBy('pct')" id="th-pct">
+              <span class="sort-icon" id="si-pct">↕</span>النسبة %
+            </th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <tr>
+            <td colspan="11" class="loading">جاري تحميل البيانات…</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+
+    <script>
+      // ─── State ──────────────────────────────────────────────────────────────────
+      let ALL_DATA = []; // all students, names already fixed + normalised
+      let SORTED_ALL = []; // ALL_DATA sorted by current sort (used for global rank)
+      let filtered = []; // subset after status filter + search
+      let currentPage = 1;
+      let perPage = 50;
+      let sortKey = "seq";
+      let sortDir = "asc";
+      let statusFilter = "all";
+      let searchQuery = "";
+      let expandedRow = null;
+
+      // ─── Arabic helpers ──────────────────────────────────────────────────────────
+      // Names in the JSON are stored character-by-character reversed → un-reverse them
+      function fixName(raw) {
+        if (!raw) return "";
+        return raw.split("").reverse().join("").trim();
+      }
+
+      // Normalise Arabic text so search tolerates common variants:
+      //  أ إ آ ٱ → ا    ة ه → ه    ى ي → ي
+      //  هللا → الله   (OCR artefact in this dataset)
+      //  strip diacritics / tatweel / leading-trailing whitespace
+      function normalizeAr(text) {
+        if (!text) return "";
+        let t = text;
+        t = t.replace(/[أإآٱ]/g, "ا");
+        t = t.replace(/[ةه]/g, "ه");
+        t = t.replace(/[ىي]/g, "ي");
+        t = t.replace(/هللا/g, "الله");
+        t = t.replace(/[\u064B-\u065F\u0670\u0640]/g, ""); // diacritics + tatweel
+        t = t.trim().toLowerCase();
+        return t;
+      }
+
+      // Tokenise a query into words and return true if EVERY word appears in target
+      function fuzzyMatch(normTarget, normQuery) {
+        if (!normQuery) return true;
+        const tokens = normQuery.split(/\s+/).filter(Boolean);
+        return tokens.every((tok) => normTarget.includes(tok));
+      }
+
+      // ─── Load JSON ───────────────────────────────────────────────────────────────
+      async function loadData() {
+        try {
+          const resp = await fetch("results_3rd_year.json");
+          const data = await resp.json();
+          ALL_DATA = data.students.map((s) => {
+            const name = fixName(s.name);
+            return { ...s, name, _norm: normalizeAr(name) };
+          });
+          const m = data.meta;
+          document.getElementById("stat-total").textContent = m.total_students;
+          document.getElementById("stat-pass").textContent = m.promoted_count;
+          document.getElementById("stat-fail").textContent =
+            m.not_promoted_count;
+          document.getElementById("stat-pending").textContent =
+            m.with_pending_modules_count;
+          applyAll();
+        } catch (e) {
+          document.getElementById("table-body").innerHTML =
+            '<tr><td colspan="11" class="empty-state"><p>تعذّر تحميل البيانات. تأكد أن الملف <strong>results_3rd_year.json</strong> في نفس المجلد.</p></td></tr>';
+        }
+      }
+
+      // ─── Sorting comparator ───────────────────────────────────────────────────────
+      function cmpStudents(a, b) {
+        let av, bv;
+        switch (sortKey) {
+          case "seq":
+            av = a.seq;
+            bv = b.seq;
+            break;
+          case "name":
+            av = a.name;
+            bv = b.name;
+            break;
+          case "id":
+            av = a.id;
+            bv = b.id;
+            break;
+          case "GIT_I":
+            av = a.GIT_I?.total ?? -1;
+            bv = b.GIT_I?.total ?? -1;
+            break;
+          case "END_II":
+            av = a.END_II?.total ?? -1;
+            bv = b.END_II?.total ?? -1;
+            break;
+          case "URS_III":
+            av = a.URS_III?.total ?? -1;
+            bv = b.URS_III?.total ?? -1;
+            break;
+          case "BCS_2":
+            av = a.BCS_2?.total ?? -1;
+            bv = b.BCS_2?.total ?? -1;
+            break;
+          case "total":
+            av = a.total_marks ?? -1;
+            bv = b.total_marks ?? -1;
+            break;
+          case "pct":
+            av = a.percentage ?? -1;
+            bv = b.percentage ?? -1;
+            break;
+          default:
+            av = a.seq;
+            bv = b.seq;
+        }
+        if (av === bv) return 0;
+        return (av < bv ? -1 : 1) * (sortDir === "asc" ? 1 : -1);
+      }
+
+      // ─── Apply filters + sort ────────────────────────────────────────────────────
+      function applyAll() {
+        // 1) Sort ALL students → gives us global rank positions
+        SORTED_ALL = [...ALL_DATA].sort(cmpStudents);
+        // Build a Map: student seq → global rank (1-based)
+        const rankMap = new Map();
+        SORTED_ALL.forEach((s, i) => rankMap.set(s.seq, i + 1));
+
+        // 2) Filter
+        const normQ = normalizeAr(searchQuery);
+
+        filtered = ALL_DATA.filter((s) => {
+          // fuzzy name search (normalised)
+          if (normQ) {
+            const matchesName = fuzzyMatch(s._norm, normQ);
+            const matchesId = s.id.includes(searchQuery.trim());
+            const matchesSeq = String(s.seq).includes(searchQuery.trim());
+            if (!matchesName && !matchesId && !matchesSeq) return false;
+          }
+          // status filter
+          if (statusFilter === "pending") {
+            if (!s.pending_modules?.length) return false;
+          } else if (statusFilter !== "all") {
+            if (s.overall_status !== statusFilter) return false;
+          }
+          return true;
+        });
+
+        // 3) Sort filtered list the same way
+        filtered.sort(cmpStudents);
+
+        // Attach global rank to each filtered student
+        filtered = filtered.map((s) => ({
+          ...s,
+          _globalRank: rankMap.get(s.seq) ?? "—",
+        }));
+
+        currentPage = 1;
+        document.getElementById("results-count").innerHTML =
+          `<span>${filtered.length}</span> نتيجة`;
+        render();
+        renderPagination();
+        updateSortHeaders();
+      }
+
+      // ─── Render Table ─────────────────────────────────────────────────────────────
+      function render() {
+        const tbody = document.getElementById("table-body");
+        const start = (currentPage - 1) * perPage;
+        const page = filtered.slice(start, start + perPage);
+        expandedRow = null;
+
+        if (page.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="11">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <p>لا توجد نتائج مطابقة للبحث</p>
+      </div>
+    </td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = page.map((s, i) => buildRow(s, start + i)).join("");
+      }
+
+      function scoreColor(val, max) {
+        const p = val / max;
+        if (p >= 0.75) return "score-high";
+        if (p >= 0.6) return "score-mid";
+        return "score-low";
+      }
+
+      function buildRow(s, absIdx) {
+        const gitTotal = s.GIT_I?.total;
+        const endTotal = s.END_II?.total;
+        const ursTotal = s.URS_III?.total;
+        const bcsTotal = s.BCS_2?.total;
+        const pct = s.percentage ?? 0;
+        const pctClass =
+          pct >= 75 ? "score-high" : pct >= 60 ? "score-mid" : "score-low";
+
+        // position within current filtered+sorted list (1-based within this page chunk)
+        const localRank = absIdx + 1;
+        // global rank across ALL 597 students under current sort
+        const globalRank = s._globalRank;
+
+        const statusBadge =
+          s.overall_status === "منقول"
+            ? s.pending_modules?.length
+              ? `<span class="badge pending">⚠ منقول بمادة</span>`
+              : `<span class="badge pass">✓ منقول</span>`
+            : s.overall_status === "غير منقول"
+              ? `<span class="badge fail">✗ غير منقول</span>`
+              : `<span class="badge pending">? غير معروف</span>`;
+
+        const fmtScore = (val, max) =>
+          val != null
+            ? `<span class="${scoreColor(val, max)}">${val}</span>`
+            : `<span class="score-low">—</span>`;
+
+        const compassionNote = (mod) =>
+          mod?.result?.includes("ةفأر") || mod?.before_compassion
+            ? `<span class="dot-compassion module-dot" title="نجح بالمراحمة"></span>`
+            : "";
+
+        // Rank cell: local rank / global rank tooltip
+        const rankCell = `<td class="rank-num" title="الترتيب العام: ${globalRank} من 597">
+    <span class="rank-local">${localRank}</span>
+    <span class="rank-global">/${globalRank}</span>
+  </td>`;
+
+        return `<tr onclick="toggleDetail(${absIdx})" id="row-${absIdx}">
+    <td class="seq-num">${s.seq}</td>
+    ${rankCell}
+    <td class="student-name">${highlightName(s.name)}</td>
+    <td class="student-id">${highlight(s.id)}</td>
+    <td class="score-cell">${fmtScore(gitTotal, 180)}${compassionNote(s.GIT_I)}</td>
+    <td class="score-cell">${fmtScore(endTotal, 105)}${compassionNote(s.END_II)}</td>
+    <td class="score-cell">${fmtScore(ursTotal, 120)}${compassionNote(s.URS_III)}</td>
+    <td class="score-cell">${fmtScore(bcsTotal, 45)}</td>
+    <td class="score-cell"><strong>${s.total_marks ?? "—"}</strong><span class="sub">/ 405</span></td>
+    <td class="pct ${pctClass}">${pct}%</td>
+    <td>${statusBadge}</td>
+  </tr>`;
+      }
+
+      // Highlight matched tokens in a name using normalised comparison but original display text
+      function highlightName(name) {
+        if (!searchQuery.trim()) return escHtml(name);
+        const normQ = normalizeAr(searchQuery);
+        const normName = normalizeAr(name);
+        const tokens = normQ.split(/\s+/).filter(Boolean);
+
+        // Build a list of [start, end] ranges to highlight (on the normalised string,
+        // which has the same char count as the original for Arabic normalisation)
+        const ranges = [];
+        tokens.forEach((tok) => {
+          let pos = 0;
+          while (true) {
+            const idx = normName.indexOf(tok, pos);
+            if (idx === -1) break;
+            ranges.push([idx, idx + tok.length]);
+            pos = idx + 1;
+          }
+        });
+
+        if (!ranges.length) return escHtml(name);
+
+        // Merge overlapping ranges
+        ranges.sort((a, b) => a[0] - b[0]);
+        const merged = [ranges[0]];
+        for (let i = 1; i < ranges.length; i++) {
+          const last = merged[merged.length - 1];
+          if (ranges[i][0] <= last[1])
+            last[1] = Math.max(last[1], ranges[i][1]);
+          else merged.push(ranges[i]);
+        }
+
+        // Build output string
+        let out = "";
+        let cursor = 0;
+        merged.forEach(([s, e]) => {
+          out += escHtml(name.slice(cursor, s));
+          out += `<mark style="background:rgba(59,130,246,0.35);color:var(--text);border-radius:2px;padding:0 1px">${escHtml(name.slice(s, e))}</mark>`;
+          cursor = e;
+        });
+        out += escHtml(name.slice(cursor));
+        return out;
+      }
+
+      function highlight(text) {
+        if (!searchQuery.trim()) return escHtml(String(text));
+        const q = searchQuery.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return escHtml(String(text)).replace(
+          new RegExp(`(${escHtml(q)})`, "gi"),
+          '<mark style="background:rgba(59,130,246,0.35);color:var(--text);border-radius:2px;padding:0 1px">$1</mark>',
+        );
+      }
+
+      function escHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // ─── Expanded Detail ──────────────────────────────────────────────────────────
+      function toggleDetail(absIdx) {
+        const tbody = document.getElementById("table-body");
+        const start = (currentPage - 1) * perPage;
+        const localIdx = absIdx - start;
+
+        // Remove existing detail row
+        const existing = tbody.querySelector(".detail-row");
+        if (existing) {
+          existing.remove();
+          const prevRow = tbody.querySelector(`#row-${expandedRow}`);
+          if (prevRow) prevRow.classList.remove("expanded");
+          if (expandedRow === absIdx) {
+            expandedRow = null;
+            return;
+          }
+        }
+
+        expandedRow = absIdx;
+        const s = filtered[absIdx];
+        const row = tbody.querySelectorAll("tr:not(.detail-row)")[localIdx];
+        if (!row) return;
+        row.classList.add("expanded");
+
+        const detailRow = document.createElement("tr");
+        detailRow.className = "detail-row";
+        detailRow.innerHTML = `<td colspan="11">${buildDetail(s)}</td>`;
+        row.insertAdjacentElement("afterend", detailRow);
+      }
+
+      function buildDetail(s) {
+        const modules = [
+          { key: "GIT_I", label: "GIT I", max: 180, pass: 108 },
+          { key: "END_II", label: "END II", max: 105, pass: 63 },
+          { key: "URS_III", label: "URS III", max: 120, pass: 72 },
+          { key: "BCS_2", label: "BCS 2", max: 45, pass: 27 },
+        ];
+
+        const cards = modules
+          .map((m) => {
+            const mod = s[m.key];
+            const val = mod?.total;
+            const pct = val != null ? Math.round((val / m.max) * 100) : 0;
+            const passed =
+              mod?.result === "Pass" || mod?.result?.includes("Pass");
+            const compassion = mod?.before_compassion != null;
+            const barColor = passed ? "var(--pass)" : "var(--fail)";
+            return `<div class="detail-card">
+      <div class="dc-title">${m.label}</div>
+      <div class="dc-score ${passed ? "score-high" : "score-low"}">${val ?? "—"}</div>
+      <div class="dc-of">من ${m.max} · العتبة ${m.pass}</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+      <div class="dc-result">
+        <span class="badge ${passed ? "pass" : "fail"}" style="font-size:0.68rem;padding:2px 7px">${passed ? "ناجح" : "راسب"}</span>
+        ${compassion ? `<span class="badge compassion" style="font-size:0.68rem;padding:2px 7px;margin-right:4px">مراحمة: ${mod.before_compassion}</span>` : ""}
+      </div>
+    </div>`;
+          })
+          .join("");
+
+        const pendingHtml = s.pending_modules?.length
+          ? `<div class="pending-mods">المواد المتبقية: ${s.pending_modules.map((m) => `<span class="mod-tag">${m}</span>`).join("")}</div>`
+          : "";
+
+        const totalPct = s.percentage ?? 0;
+        const totalBarColor =
+          totalPct >= 75
+            ? "var(--pass)"
+            : totalPct >= 60
+              ? "var(--pending)"
+              : "var(--fail)";
+
+        return `<div class="detail-inner">
+    <div class="detail-grid">${cards}</div>
+    <div class="detail-footer">
+      <div>
+        <strong style="color:var(--text)">الإجمالي: ${s.total_marks ?? "—"} / 405</strong>
+        &nbsp;·&nbsp;
+        <span style="font-family:var(--mono);color:${totalBarColor}">${totalPct}%</span>
+        &nbsp;·&nbsp; رقم الجلوس: <span style="font-family:var(--mono)">${s.id}</span>
+      </div>
+      ${pendingHtml}
+      ${s.notes ? `<div style="color:var(--text2)">ملاحظة: ${s.notes}</div>` : ""}
+    </div>
+  </div>`;
+      }
+
+      // ─── Pagination ───────────────────────────────────────────────────────────────
+      function renderPagination() {
+        const total = Math.ceil(filtered.length / perPage);
+        const el = document.getElementById("pagination");
+        if (total <= 1) {
+          el.innerHTML = "";
+          return;
+        }
+
+        let html = `<button class="page-btn" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""}>→</button>`;
+
+        const range = getPageRange(currentPage, total);
+        range.forEach((p) => {
+          if (p === "…") {
+            html += `<span style="color:var(--text3);padding:0 4px">…</span>`;
+          } else {
+            html += `<button class="page-btn ${p === currentPage ? "active" : ""}" onclick="goPage(${p})">${p}</button>`;
+          }
+        });
+
+        html += `<button class="page-btn" onclick="goPage(${currentPage + 1})" ${currentPage === total ? "disabled" : ""}>←</button>`;
+        el.innerHTML = html;
+      }
+
+      function getPageRange(cur, total) {
+        if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+        const pages = [1];
+        if (cur > 3) pages.push("…");
+        for (
+          let i = Math.max(2, cur - 1);
+          i <= Math.min(total - 1, cur + 1);
+          i++
+        )
+          pages.push(i);
+        if (cur < total - 2) pages.push("…");
+        pages.push(total);
+        return pages;
+      }
+
+      function goPage(p) {
+        const total = Math.ceil(filtered.length / perPage);
+        if (p < 1 || p > total) return;
+        currentPage = p;
+        render();
+        renderPagination();
+        document
+          .querySelector(".table-wrap")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      // ─── Sort ────────────────────────────────────────────────────────────────────
+      function sortBy(key) {
+        if (sortKey === key) {
+          sortDir = sortDir === "asc" ? "desc" : "asc";
+        } else {
+          sortKey = key;
+          sortDir = key === "pct" || key === "total" ? "desc" : "asc";
+        }
+        // Sync select
+        syncSortSelect();
+        applyAll();
+      }
+
+      function handleSortSelect() {
+        const val = document.getElementById("sort-select").value;
+        const [k, d] = val.split("-");
+        const keyMap = { seq: "seq", pct: "pct", total: "total", name: "name" };
+        sortKey = keyMap[k] || k;
+        sortDir = d;
+        applyAll();
+      }
+
+      function syncSortSelect() {
+        const sel = document.getElementById("sort-select");
+        const target = `${sortKey}-${sortDir}`;
+        for (let opt of sel.options) {
+          if (opt.value === target) {
+            sel.value = target;
+            return;
+          }
+        }
+      }
+
+      function updateSortHeaders() {
+        document.querySelectorAll("thead th").forEach((th) => {
+          th.classList.remove("sorted");
+          const si = th.querySelector(".sort-icon");
+          if (si) si.textContent = "↕";
+        });
+        const th = document.getElementById(`th-${sortKey}`);
+        const si = document.getElementById(`si-${sortKey}`);
+        if (th) th.classList.add("sorted");
+        if (si) si.textContent = sortDir === "asc" ? "↑" : "↓";
+      }
+
+      // ─── Filters ─────────────────────────────────────────────────────────────────
+      function setStatusFilter(val) {
+        statusFilter = val;
+        document.querySelectorAll("[data-status]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.status === val);
+        });
+        applyAll();
+      }
+
+      function setPerPage() {
+        perPage = parseInt(document.getElementById("per-page").value);
+        applyAll();
+      }
+
+      // ─── Search debounce ─────────────────────────────────────────────────────────
+      let searchTimer;
+      document.getElementById("search").addEventListener("input", (e) => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          searchQuery = e.target.value;
+          applyAll();
+        }, 200);
+      });
+
+      // ─── Init ─────────────────────────────────────────────────────────────────────
+      loadData();
+    </script>
+  </body>
+</html>
